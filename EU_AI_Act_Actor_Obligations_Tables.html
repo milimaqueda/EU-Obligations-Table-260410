@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EU AI Act — Obligations Tables</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    background: #f5f5f5;
+    padding: 32px;
+    color: #1a1a1a;
+  }
+
+  .table-section {
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    margin-bottom: 48px;
+    overflow: hidden;
+  }
+
+  .table-header-block {
+    padding: 22px 28px 14px 28px;
+    background: #ffffff;
+  }
+
+  .table-header-block h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+  }
+
+  .table-header-block p {
+    font-size: 12px;
+    color: #555;
+    font-style: italic;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    background: #1c3557;
+    color: #ffffff;
+  }
+
+  thead th {
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    border-right: 1px solid #2a4a70;
+  }
+
+  thead th:first-child {
+    text-align: left;
+    width: 30%;
+  }
+
+  thead th:nth-child(2) {
+    width: 11%;
+  }
+
+  thead th:last-child {
+    border-right: none;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f8f8f8;
+  }
+
+  tbody tr:nth-child(odd) {
+    background: #ffffff;
+  }
+
+  tbody tr.note-row {
+    background: #fafafa;
+    font-style: italic;
+  }
+
+  tbody td {
+    padding: 8px 12px;
+    vertical-align: middle;
+    font-size: 12px;
+    border-right: 1px solid #e8e8e8;
+  }
+
+  tbody td:last-child {
+    border-right: none;
+  }
+
+  td.obligation-label {
+    text-align: left;
+    font-weight: 500;
+    color: #222;
+    padding-left: 14px;
+  }
+
+  td.article-col {
+    text-align: center;
+    color: #444;
+    font-weight: 400;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  td.applicable {
+    background: #d6eaf8;
+    text-align: center;
+    color: #1a3a5c;
+    font-weight: 600;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  td.applicable-gpai {
+    background: #d5f5e3;
+    text-align: center;
+    color: #1e5c3a;
+    font-weight: 600;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  td.applicable-systemic {
+    background: #fde8d8;
+    text-align: center;
+    color: #7d3c1a;
+    font-weight: 600;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  td.applicable-limited {
+    background: #e8daf5;
+    text-align: center;
+    color: #4a1c7c;
+    font-weight: 600;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  td.applicable-all {
+    background: #d6eaf8;
+    text-align: center;
+    color: #1a3a5c;
+    font-weight: 600;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  td.empty {
+    background: transparent;
+  }
+
+  td.note-indent {
+    padding-left: 26px;
+    color: #666;
+    font-size: 11px;
+    font-style: italic;
+  }
+
+  .legend {
+    padding: 12px 28px 18px 28px;
+    background: #ffffff;
+    border-top: 1px solid #eaeaea;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: #444;
+  }
+
+  .legend-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+  }
+
+  .footnotes {
+    padding: 12px 28px 18px 28px;
+    border-top: 1px solid #eaeaea;
+    font-size: 11px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .footnotes h3 {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .footnotes ul {
+    padding-left: 18px;
+  }
+
+  .footnotes ul li {
+    margin-bottom: 3px;
+  }
+
+
+  td.lifecycle-col {
+    padding: 7px 10px;
+    vertical-align: middle;
+    font-size: 10.5px;
+    color: #3a3a5c;
+    background: #f5f0ff;
+    border-right: 1px solid #e8e8e8;
+    white-space: normal;
+    line-height: 1.6;
+  }
+
+  th.lifecycle-th {
+    background: #2a3f6a !important;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 10px;
+    border-right: 1px solid #2a4a70;
+    white-space: nowrap;
+    width: 14%;
+  }
+</style>
+</head>
+<body>
+<!-- ============================================================
+     TABLE 1 — PROVIDER OBLIGATIONS
+     ============================================================ -->
+<div class="table-section">
+<div class="table-header-block">
+<h1>AI Act: Provider obligations</h1>
+<p>The scope of obligations decreases according to the risk classification of the AI system / AI model</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Obligation</th>
+<th>Article</th><th class="lifecycle-th">Lifecycle Stage(s)</th>
+<th>RiskLevelHigh<br/>(High Risk AI Systems)</th>
+<th>GPAI model</th>
+<th>GPAI model<br/>(systemic risk)</th>
+<th>RiskLevelTransparencyRequired<br/>(Limited Risk AI Systems)</th>
+<th>RiskLevelMinimal<br/>(Minimal Risk AI Systems)</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="obligation-label">AI literacy</td>
+<td class="article-col">Art. 4</td><td class="lifecycle-col">All stages</td>
+<td class="applicable-all">Art. 4</td>
+<td class="applicable-gpai">Art. 4</td>
+<td class="applicable-systemic">Art. 4</td>
+<td class="applicable-all">Art. 4</td>
+<td class="applicable-all">Art. 4</td></tr>
+<tr>
+<td class="obligation-label">Transparency - Information obligations</td>
+<td class="article-col">Art. 13</td><td class="lifecycle-col">Design and development<br/>Deployment</td>
+<td class="applicable">Art. 13</td>
+<td class="applicable-gpai">Art. 53(1)(a)</td>
+<td class="applicable-systemic">Art. 53(1)(a)</td>
+<td class="applicable-all">Art. 50(2)</td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Data requirements &amp; governance</td>
+<td class="article-col">Art. 10</td><td class="lifecycle-col">Inception<br/>Design and development</td>
+<td class="applicable">Art. 10</td>
+<td class="applicable-gpai">Art. 53(1)(a)</td>
+<td class="applicable-systemic">Art. 53(1)(a)</td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Data bias mitigation (specific sectors)</td>
+<td class="article-col">Art. 10(5)</td><td class="lifecycle-col">Design and development</td>
+<td class="applicable">Art. 10(5)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Technical documentation</td>
+<td class="article-col">Art. 11 + 18</td><td class="lifecycle-col">Design and development<br/>Verification and Validation</td>
+<td class="applicable">Art. 11 + 18</td>
+<td class="applicable-gpai">Art. 53(1)(b)</td>
+<td class="applicable-systemic">Art. 53(1)(b)</td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Cooperation with authorities</td>
+<td class="article-col">Art. 22(8)</td><td class="lifecycle-col">All stages</td>
+<td class="applicable">Art. 22(8)</td>
+<td class="applicable-gpai">Art. 53(1)(c)</td>
+<td class="applicable-systemic">Art. 53(1)(c)</td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Appointment of authorised representative (if third country)</td>
+<td class="article-col">Art. 22</td><td class="lifecycle-col">Inception</td>
+<td class="applicable">Art. 22</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Risk management system</td>
+<td class="article-col">Art. 9</td><td class="lifecycle-col">Inception<br/>Design and development<br/>Verification and Validation<br/>Operation and monitoring<br/>Continuous validation<br/>Re-evaluation</td>
+<td class="applicable">Art. 9</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">
+          Human oversight
+          <br/><small style="font-weight:400;color:#888;font-size:10.5px;">Design-in human control measures; enable operators to intervene</small>
+</td>
+<td class="article-col">Art. 14</td><td class="lifecycle-col">Design and development</td>
+<td class="applicable">Art. 14</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Accuracy, robustness &amp; cybersecurity</td>
+<td class="article-col">Art. 15</td><td class="lifecycle-col">Design and development<br/>Verification and Validation</td>
+<td class="applicable">Art. 15</td>
+<td class="applicable-gpai">Art. 53(1)(a)</td>
+<td class="applicable-systemic">Art. 53(1)(a)</td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Copyright &amp; training data transparency policy</td>
+<td class="article-col">Art. 53(1)(c)</td><td class="lifecycle-col">Inception<br/>Design and development</td>
+<td class="empty"></td>
+<td class="applicable-gpai">Art. 53(1)(c)</td>
+<td class="applicable-systemic">Art. 53(1)(c)</td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Record-keeping &amp; logging</td>
+<td class="article-col">Art. 12 + 19</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 12 + 19</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Quality management system</td>
+<td class="article-col">Art. 17</td><td class="lifecycle-col">Inception<br/>Design and development<br/>Verification and Validation<br/>Deployment<br/>Operation and monitoring</td>
+<td class="applicable">Art. 17</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Post-market monitoring system</td>
+<td class="article-col">Art. 72</td><td class="lifecycle-col">Operation and monitoring<br/>Continuous validation<br/>Re-evaluation</td>
+<td class="applicable">Art. 72</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Corrective actions &amp; market withdrawal</td>
+<td class="article-col">Art. 20 + 72</td><td class="lifecycle-col">Operation and monitoring<br/>Re-evaluation</td>
+<td class="applicable">Art. 20 + 72</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Provider obligations compliance list</td>
+<td class="article-col">Art. 16</td><td class="lifecycle-col">Inception</td>
+<td class="applicable">Art. 16</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Registration in EU database</td>
+<td class="article-col">Art. 49</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 49</td>
+<td class="applicable-gpai">Art. 53(1)(d)</td>
+<td class="applicable-systemic">Art. 53(1)(d)</td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Serious incident reporting</td>
+<td class="article-col">Art. 73</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 73</td>
+<td class="empty"></td>
+<td class="applicable-systemic">Art. 55(1)(b)</td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Adversarial testing &amp; model evaluation (red-teaming)</td>
+<td class="article-col">Art. 55(1)(a)</td><td class="lifecycle-col">Verification and Validation<br/>Continuous validation</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="applicable-systemic">Art. 55(1)(a)</td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">Conformity assessment</td>
+<td class="article-col">Art. 43</td><td class="lifecycle-col">Verification and Validation<br/>Deployment</td>
+<td class="applicable">Art. 43</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">EU Declaration of Conformity</td>
+<td class="article-col">Art. 47</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 47</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+<tr>
+<td class="obligation-label">EU Conformity Marking (CE marking)</td>
+<td class="article-col">Art. 48</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 48</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td></tr>
+</tbody>
+</table>
+<div class="legend">
+<strong style="font-size:11px;color:#333;">Legend:</strong>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> RiskLevelHigh (High Risk AI Systems) obligation</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#d5f5e3;"></div> GPAI model obligation (Ch. 5)</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#fde8d8;"></div> GPAI model w/ systemic risk (Art. 55)</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> All AI systems</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#e8daf5;"></div> RiskLevelTransparencyRequired (Limited Risk AI Systems) — providers of limited-risk AI systems bear transparency obligations (Art. 50(2)) and AI literacy (Art. 4)</div><div class="legend-item"><div class="legend-swatch" style="background:#f0f4f8;"></div> <strong>RiskLevelMinimal (Minimal Risk AI Systems)</strong> — Minimal-risk AI systems are generally outside the EU AI Act's sector-specific or system-specific requirements, yet providers and deployers still have to ensure a sufficient level of AI literacy for people involved with the AI on their behalf (Art. 4).</div></div>
+</div>
+<!-- ============================================================
+     TABLE 2 — DEPLOYER OBLIGATIONS
+     ============================================================ -->
+<div class="table-section">
+<div class="table-header-block">
+<h1>AI Act: Deployer obligations</h1>
+<p>The scope of obligations decreases according to the risk classification of the AI system</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Obligation</th>
+<th>Article</th><th class="lifecycle-th">Lifecycle Stage(s)</th>
+<th>RiskLevelHigh<br/>(High Risk AI Systems)</th>
+<th>RiskLevelTransparencyRequired<br/>(Limited Risk AI Systems)</th>
+<th>RiskLevelMinimal<br/>(Minimal Risk AI Systems)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="obligation-label">AI literacy</td>
+<td class="article-col">Art. 4</td><td class="lifecycle-col">All stages</td>
+<td class="applicable-all">Art. 4</td>
+<td class="applicable-all">Art. 4</td>
+<td class="applicable-all">Art. 4</td>
+</tr>
+<tr>
+<td class="obligation-label">Transparency obligations to affected persons</td>
+<td class="article-col">Art. 50</td><td class="lifecycle-col">Deployment<br/>Operation and monitoring</td>
+<td class="empty"></td>
+<td class="applicable-limited">Art. 50</td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Use of AI system according to instructions for use</td>
+<td class="article-col">Art. 26(1)</td><td class="lifecycle-col">Deployment<br/>Operation and monitoring</td>
+<td class="applicable">Art. 26(1)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Human oversight of the AI system in operation</td>
+<td class="article-col">Art. 26(2)</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 26(2)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Transparency towards affected persons</td>
+<td class="article-col">Art. 26(2)</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 26(2)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Input data relevance &amp; representativeness</td>
+<td class="article-col">Art. 26(3)</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 26(3)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Monitoring of the AI system in operation</td>
+<td class="article-col">Art. 26(5)</td><td class="lifecycle-col">Operation and monitoring<br/>Continuous validation</td>
+<td class="applicable">Art. 26(5)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Record-keeping of logs</td>
+<td class="article-col">Art. 26(6)</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 26(6)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Reporting of serious incidents to provider &amp; authority</td>
+<td class="article-col">Art. 73 + 26(5)</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 73 + 26(5)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Cooperation with competent authorities</td>
+<td class="article-col">Art. 26(4)</td><td class="lifecycle-col">All stages</td>
+<td class="applicable">Art. 26(4)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Data protection impact assessment (DPIA) linkage
+          <br/><small style="font-weight:400;color:#888;font-size:10.5px;">FRIA to be conducted where DPIA is required under GDPR (Art. 35)</small>
+</td>
+<td class="article-col">Art. 26(9)</td><td class="lifecycle-col">Inception<br/>Deployment</td>
+<td class="applicable">Art. 26(9)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Information to employee representatives prior to deployment</td>
+<td class="article-col">Art. 26(7)</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 26(7)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Registration of AI system in EU database (deployers)</td>
+<td class="article-col">Art. 49(2)</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 49(2)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr class="note-row">
+<td class="note-indent" colspan="5">↳ EU institutions, EU bodies and other EU agencies: Art. 26(10) + Regulation (EU) 2024/1083</td>
+</tr>
+<tr>
+<td class="obligation-label">Remote biometric identification (post-hoc) — additional obligations</td>
+<td class="article-col">Art. 26(11)</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 26(11)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Fundamental Rights Impact Assessment (FRIA)
+          <br/><small style="font-weight:400;color:#888;font-size:10.5px;">Mandatory for public bodies &amp; private entities providing public services (Annex III), incl. credit, insurance &amp; employment</small>
+</td>
+<td class="article-col">Art. 26(8) + 27</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 26(8) + 27</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr class="note-row">
+<td class="note-indent" colspan="5">↳ E.g. public bodies and private entities providing public services, credit institutions, insurance undertakings, providers of essential private services listed in Annex III</td>
+</tr>
+<tr>
+<td class="obligation-label">Right to explanation for individual decisions</td>
+<td class="article-col">Art. 86</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 86</td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+</tbody>
+</table>
+<div class="legend">
+<strong style="font-size:11px;color:#333;">Legend:</strong>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> RiskLevelHigh (High Risk AI Systems) deployer obligation</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#e8daf5;"></div> RiskLevelTransparencyRequired (Limited Risk AI Systems) obligation</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> All AI systems — incl. RiskLevelMinimal (Minimal Risk AI Systems)</div>
+</div><div style="margin-top:6px;font-size:10.5px;color:#555;padding:4px 0 0 4px;"><strong>RiskLevelMinimal (Minimal Risk AI Systems):</strong> Minimal-risk AI systems are generally outside the Act's sector-specific or system-specific requirements, yet providers and deployers still have to ensure a sufficient level of AI literacy for people involved with the AI on their behalf.</div>
+<div class="footnotes">
+<h3>Notes on the Deployer table</h3>
+<ul>
+<li><strong>Art. 4 AI Literacy</strong> applies to <em>all</em> deployers regardless of risk category — the obligation is cross-cutting and must appear in the minimal-risk column too.</li>
+<li><strong>Art. 50 Transparency</strong> (limited-risk column) — deployers of AI systems generating synthetic audio, image, video, or text content must disclose this to exposed persons. This applies specifically to limited-risk AI systems not captured by Art. 26 high-risk rules.</li>
+<li><strong>Art. 26(9) / DPIA linkage added</strong> — where deployers are required to carry out a DPIA under GDPR Art. 35, the FRIA under Art. 27 must be integrated with or accompany it. This is an operationally critical step for financial services deployers.</li>
+<li><strong>FRIA scope clarified (Art. 26(8) + 27)</strong> — mandatory for: public authorities; private entities providing public services or operating in credit, insurance, or employment (Annex III categories). Financial services entities fall in scope.</li>
+<li><strong>Art. 86 Right to Explanation</strong> — affected persons subject to a decision made with the significant assistance of a high-risk AI system have the right to request a meaningful explanation of the role AI played. Deployers must be able to provide this.</li>
+<li><strong>Art. 26(11)</strong> — deployers using high-risk AI systems for post-remote biometric identification face additional notification and authorisation requirements.</li>
+<li><strong>Deployer of a GPAI-based system:</strong> For deployers, the obligations come into play if the GPAI is integrated into a high-risk AI system or used in a way that triggers transparency or other deployer duties under the Act. In that scenario, the deployer must still comply with the relevant deployer-side requirements, while the GPAI provider separately handles the model-level obligations.</li>
+<li><strong>Registration in the EU database (Art. 49(2))</strong> — this deployer-side registration obligation does not apply to all deployers. It applies only to public authorities, Union institutions, bodies, offices or agencies, or persons acting on their behalf, before they put into service or use certain high-risk AI systems listed in Annex III.</li>
+<li><strong>FRIA and DPIA interaction</strong> — the EU AI Act explicitly links the FRIA (AI Act obligation) to the DPIA (GDPR obligation) by providing that deployers who are already required to carry out a DPIA under GDPR Art. 35 may build on that existing DPIA when conducting the FRIA. The two assessments can therefore overlap in scope and, where appropriate, be consolidated into a single document, reducing duplication of effort for deployers subject to both obligations.</li></ul>
+</div>
+</div>
+<!-- ============================================================
+     TABLE 3 — IMPORTER OBLIGATIONS
+     ============================================================ -->
+<div class="table-section">
+<div class="table-header-block">
+<h1>AI Act: Importer obligations</h1>
+<p>Importers place high-risk AI systems on the EU market on behalf of providers established outside the EU (Art. 23)</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Obligation</th>
+<th>Article</th><th class="lifecycle-th">Lifecycle Stage(s)</th>
+<th>RiskLevelHigh<br/>(High Risk AI Systems)</th>
+<th>GPAI model</th>
+<th>GPAI model<br/>(systemic risk)</th>
+<th>RiskLevelTransparencyRequired<br/>(Limited Risk AI Systems)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="obligation-label">AI literacy</td>
+<td class="article-col">Art. 4</td><td class="lifecycle-col">All stages</td>
+<td class="applicable-all">Art. 4</td>
+<td class="applicable-gpai">Art. 4</td>
+<td class="applicable-systemic">Art. 4</td>
+<td class="applicable-all">Art. 4</td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Verify conformity assessment, CE marking &amp; technical documentation before placing on market
+          <br/><small style="font-weight:400;color:#888;font-size:10.5px;">Do not place on market if system presents serious risk or is non-conforming</small>
+</td>
+<td class="article-col">Art. 23(1)–(2)</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 23(1)–(2)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Importer contact information on system or packaging</td>
+<td class="article-col">Art. 23(3)</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 23(3)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Ensure appropriate storage &amp; transport conditions</td>
+<td class="article-col">Art. 23(4)</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 23(4)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Keep copy of EU Declaration of Conformity for 10 years; maintain access to technical documentation</td>
+<td class="article-col">Art. 23(5)</td><td class="lifecycle-col">Deployment<br/>Operation and monitoring</td>
+<td class="applicable">Art. 23(5)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Investigate complaints; maintain register of non-conformities, complaints &amp; recalls; inform distributors</td>
+<td class="article-col">Art. 23(6)</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 23(6)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Inform provider &amp; market surveillance authority if system presents serious risk or is non-conforming</td>
+<td class="article-col">Art. 23(7)</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 23(7)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Cooperate with market surveillance authorities; provide all requested information &amp; documentation</td>
+<td class="article-col">Art. 23(8)</td><td class="lifecycle-col">All stages</td>
+<td class="applicable">Art. 23(8)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Serious incident reporting to market surveillance authority</td>
+<td class="article-col">Art. 73</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 73</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Deemed provider obligations where importer places system under own name / trade mark or makes substantial modification
+        </td>
+<td class="article-col">Art. 25(1)</td><td class="lifecycle-col">Design and development<br/>Verification and Validation<br/>Deployment<br/>Operation and monitoring<br/>Continuous validation<br/>Re-evaluation</td>
+<td class="applicable">Art. 25(1)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+</tbody>
+</table>
+<div class="legend">
+<strong style="font-size:11px;color:#333;">Legend:</strong>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> RiskLevelHigh (High Risk AI Systems) obligation</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> All AI systems (incl. GPAI, RiskLevelTransparencyRequired / Limited Risk AI Systems)</div>
+</div>
+<div class="footnotes">
+<h3>Notes on the Importer table</h3>
+<ul>
+<li><strong>Scope:</strong> Art. 23 applies where the provider is established outside the EU and the importer places the system on the EU market. Importers assume a meaningful gatekeeping function — they must not place a system on the market if they have reason to believe it presents a serious risk or is not in conformity.</li>
+<li><strong>Art. 25 Deemed-provider rule:</strong> If an importer places an AI system on the market under its own name or trade mark, or makes a substantial modification to a high-risk AI system, the importer is treated as a provider and inherits all provider obligations under Chapter 3.</li>
+<li><strong>GPAI columns:</strong> Art. 23 is drafted for high-risk AI systems. The GPAI chapter (Ch. 5) does not contain equivalent importer-specific obligations; GPAI model obligations rest primarily with the model provider. Art. 4 AI Literacy applies across the board.</li>
+<li><strong>Art. 73 Serious incident reporting:</strong> Importers are explicitly named alongside providers and distributors as obligated parties under Art. 73(1) for high-risk AI systems.</li>
+</ul>
+</div>
+</div>
+<!-- ============================================================
+     TABLE 4 — DISTRIBUTOR OBLIGATIONS
+     ============================================================ -->
+<div class="table-section">
+<div class="table-header-block">
+<h1>AI Act: Distributor obligations</h1>
+<p>Distributors make AI systems available on the EU market without placing them on the market themselves (Art. 24)</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Obligation</th>
+<th>Article</th><th class="lifecycle-th">Lifecycle Stage(s)</th>
+<th>RiskLevelHigh<br/>(High Risk AI Systems)</th>
+<th>GPAI model</th>
+<th>GPAI model<br/>(systemic risk)</th>
+<th>RiskLevelTransparencyRequired<br/>(Limited Risk AI Systems)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="obligation-label">AI literacy</td>
+<td class="article-col">Art. 4</td><td class="lifecycle-col">All stages</td>
+<td class="applicable-all">Art. 4</td>
+<td class="applicable-gpai">Art. 4</td>
+<td class="applicable-systemic">Art. 4</td>
+<td class="applicable-all">Art. 4</td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Verify CE marking, required documentation, instructions for use &amp; importer compliance (Art. 23(3)) before making available
+          <br/><small style="font-weight:400;color:#888;font-size:10.5px;">Do not make available if system presents serious risk or is non-conforming</small>
+</td>
+<td class="article-col">Art. 24(1)–(2)</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 24(1)–(2)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Ensure appropriate storage &amp; transport conditions while system is under distributor's responsibility</td>
+<td class="article-col">Art. 24(3)</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 24(3)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Inform provider or importer &amp; market surveillance authority if system presents serious risk or is non-conforming</td>
+<td class="article-col">Art. 24(4)</td><td class="lifecycle-col">Operation and monitoring</td>
+<td class="applicable">Art. 24(4)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Cooperate with market surveillance authorities; provide all requested information &amp; documentation</td>
+<td class="article-col">Art. 24(5)</td><td class="lifecycle-col">All stages</td>
+<td class="applicable">Art. 24(5)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Deemed provider obligations where distributor places system under own name / trade mark or makes substantial modification
+        </td>
+<td class="article-col">Art. 25(1)</td><td class="lifecycle-col">Design and development<br/>Verification and Validation<br/>Deployment<br/>Operation and monitoring<br/>Continuous validation<br/>Re-evaluation</td>
+<td class="applicable">Art. 25(1)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+</tbody>
+</table>
+<div class="legend">
+<strong style="font-size:11px;color:#333;">Legend:</strong>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> RiskLevelHigh (High Risk AI Systems) obligation</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> All AI systems (incl. GPAI, RiskLevelTransparencyRequired / Limited Risk AI Systems)</div>
+</div>
+<div class="footnotes">
+<h3>Notes on the Distributor table</h3>
+<ul>
+<li><strong>Scope:</strong> Distributors occupy the furthest downstream position in the supply chain before the deployer. Their obligations are lighter than importers but remain meaningful — they must not actively make a non-conforming system available.</li>
+<li><strong>Distributor vs. Deployer:</strong> A distributor makes a system <em>available on the market</em> (typically B2B resale). A deployer <em>puts it into service</em> (actual use). An entity can be both simultaneously, in which case both sets of obligations apply.</li>
+<li><strong>Art. 25 Deemed-provider rule:</strong> Same as for importers — own-labelling or substantial modification triggers full provider obligations (Arts. 9–22, 43, 47–49, 72–73).</li>
+<li><strong>Art. 73 Serious incident reporting:</strong> Art. 73(1) names distributors alongside providers and importers as obligated parties. This has been listed at Art. 24(4) (inform and forward obligation) rather than as a standalone row, as distributors' primary duty is to pass information upward to the provider/importer who then files the formal report.</li>
+<li><strong>GPAI columns:</strong> Like importers, distributors of GPAI models do not have specific Art. 24-equivalent obligations in Chapter 5. Art. 4 AI Literacy applies across the board.</li>
+</ul>
+</div>
+</div>
+<!-- ============================================================
+     TABLE 5 — AUTHORISED REPRESENTATIVE OBLIGATIONS
+     ============================================================ -->
+<div class="table-section">
+<div class="table-header-block">
+<h1>AI Act: Authorised Representative obligations</h1>
+<p>Authorised Representatives act under mandate from providers established outside the EU; they do not place systems on the market themselves (Art. 22)</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Obligation</th>
+<th>Article</th><th class="lifecycle-th">Lifecycle Stage(s)</th>
+<th>RiskLevelHigh<br/>(High Risk AI Systems)</th>
+<th>GPAI model</th>
+<th>GPAI model<br/>(systemic risk)</th>
+<th>RiskLevelTransparencyRequired<br/>(Limited Risk AI Systems)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="obligation-label">AI literacy</td>
+<td class="article-col">Art. 4</td><td class="lifecycle-col">All stages</td>
+<td class="applicable-all">Art. 4</td>
+<td class="applicable-gpai">Art. 4</td>
+<td class="applicable-systemic">Art. 4</td>
+<td class="applicable-all">Art. 4</td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Act under written mandate from provider; mandate must cover all obligations listed in Art. 22(3)
+        </td>
+<td class="article-col">Art. 22(1)–(2)</td><td class="lifecycle-col">Inception<br/>Deployment</td>
+<td class="applicable">Art. 22(1)–(2)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Register in EU database: technical documentation &amp; EU Declaration of Conformity (Art. 49)
+        </td>
+<td class="article-col">Art. 22(3)(a)</td><td class="lifecycle-col">Deployment</td>
+<td class="applicable">Art. 22(3)(a) + Art. 49</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Provide market surveillance authority with all information &amp; documentation necessary to demonstrate conformity of high-risk AI system</td>
+<td class="article-col">Art. 22(3)(b)</td><td class="lifecycle-col">All stages</td>
+<td class="applicable">Art. 22(3)(b)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">Cooperate with competent authorities upon reasoned request; carry out tasks to ensure compliance</td>
+<td class="article-col">Art. 22(3)(c)</td><td class="lifecycle-col">All stages</td>
+<td class="applicable">Art. 22(3)(c)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Terminate mandate &amp; immediately inform market surveillance authority if provider acts in non-compliance with its obligations
+        </td>
+<td class="article-col">Art. 22(4)</td><td class="lifecycle-col">All stages</td>
+<td class="applicable">Art. 22(4)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+<tr>
+<td class="obligation-label">
+          Deemed provider obligations where AR makes substantial modification or places system under own name / trade mark
+        </td>
+<td class="article-col">Art. 25(1)</td><td class="lifecycle-col">Design and development<br/>Verification and Validation<br/>Deployment<br/>Operation and monitoring<br/>Continuous validation<br/>Re-evaluation</td>
+<td class="applicable">Art. 25(1)</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+</tbody>
+</table>
+<div class="legend">
+<strong style="font-size:11px;color:#333;">Legend:</strong>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> RiskLevelHigh (High Risk AI Systems) obligation</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#d6eaf8;"></div> All AI systems (incl. GPAI, RiskLevelTransparencyRequired / Limited Risk AI Systems)</div>
+</div>
+<div class="footnotes">
+<h3>Notes on the Authorised Representative table</h3>
+<ul>
+<li><strong>Who must appoint an AR:</strong> Any provider established outside the EU that intends to place a high-risk AI system on the EU market (Art. 22(1)). Providers of GPAI models not established in the EU are subject to equivalent obligations under Art. 53(1) and must designate a legal representative under Art. 22 as well if they offer services in the EU.</li>
+<li><strong>Nature of the role:</strong> The AR does not take on primary liability — that remains with the provider. However, the AR is the EU's enforcement contact point and must be able to present all required documentation to market surveillance authorities. They bear personal responsibility for mandate compliance (Art. 22(3)).</li>
+<li><strong>Mandate termination (Art. 22(4)):</strong> This is a material obligation. The AR must actively withdraw if the provider is acting non-compliantly and cannot be corrected — the AR cannot remain as a passive shield for a non-compliant foreign provider.</li>
+<li><strong>Art. 25 Deemed-provider rule:</strong> Applies to ARs in the same way as importers and distributors. Own-labelling or substantial modification of a high-risk AI system triggers full provider obligations.</li>
+<li><strong>GPAI / other risk columns:</strong> Art. 22 is drafted for high-risk AI systems. For providers of GPAI models placing systems on the EU market from outside the EU, a legal representative obligation exists but is governed by Ch. 5 (Art. 53 et seq.) rather than Art. 22 specifically. Art. 4 AI Literacy applies to all operators.</li>
+</ul>
+</div>
+</div>
+<p style="font-size:10.5px;color:#888;text-align:right;margin-top:-32px;padding-right:8px;">
+  Prepared by bigspark | Engagement: SOW PBABD187 | Reference: EU AI Act (Regulation (EU) 2024/1689) | April 2026
+</p>
+</body>
+</html>
